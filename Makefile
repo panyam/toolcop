@@ -24,3 +24,9 @@ install: build
 
 clean:
 	rm -rf bin/
+
+check-binaries: ## Fail if an executable, an archive, or a binary file over 1 MB is tracked
+	scripts/local-ci check-binaries
+
+hooks: ## Install local-ci's pre-commit and pre-push hooks
+	scripts/local-ci install-hook
